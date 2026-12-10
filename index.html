@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>致 ꒰ঌForeverɞ · 冬夜暖炉圣诞祝福</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <canvas id="scene-canvas" aria-label="温暖壁炉与窗外飘雪的圣诞树房间"></canvas>
+
+    <!-- Top Greeting Banner -->
+    <header class="greeting-header" id="greeting-header">
+      <p class="greeting-eyebrow">MERRY CHRISTMAS · 冬夜暖炉</p>
+      <h1 class="greeting-title" id="banner-title">꒰ঌForeverɞ，愿炉火常暖，雪落无忧，圣诞快乐</h1>
+      <p class="greeting-sub" id="banner-sub">致 ꒰ঌForeverɞ · 点击壁炉添柴、轻触圣诞树点亮星光、拆开树下礼物</p>
+    </header>
+
+    <!-- Floating Hint Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Bottom Glassmorphic Control Dock -->
+    <nav class="control-dock" aria-label="场景控制栏">
+      <button class="dock-btn" id="btn-audio" type="button" title="开启壁炉噼啪声与八音盒旋律">
+        <span class="btn-icon" id="audio-icon">🔇</span>
+        <span class="btn-label" id="audio-label">开启炉火与八音盒</span>
+      </button>
+
+      <button class="dock-btn" id="btn-lights" type="button" title="切换圣诞树灯光模式">
+        <span class="btn-icon">✨</span>
+        <span class="btn-label" id="lights-label">暖金经典</span>
+      </button>
+
+      <button class="dock-btn" id="btn-stoke" type="button" title="往壁炉添一块木柴">
+        <span class="btn-icon">🔥</span>
+        <span class="btn-label">添柴旺火</span>
+      </button>
+
+      <button class="dock-btn" id="btn-snow" type="button" title="切换窗外雪势">
+        <span class="btn-icon">❄️</span>
+        <span class="btn-label" id="snow-label">漫天飞雪</span>
+      </button>
+
+      <button class="dock-btn dock-btn-accent" id="btn-card" type="button" title="定制专属圣诞贺卡">
+        <span class="btn-icon">💌</span>
+        <span class="btn-label">写祝福卡</span>
+      </button>
+
+      <button class="dock-btn" id="btn-snapshot" type="button" title="保存当前画面为圣诞明信片">
+        <span class="btn-icon">📷</span>
+        <span class="btn-label">保存明信片</span>
+      </button>
+    </nav>
+
+    <!-- Interactive Blessing Card Modal -->
+    <section class="modal-backdrop" id="blessing-modal" hidden aria-modal="true" role="dialog" aria-labelledby="card-heading">
+      <div class="blessing-card">
+        <button class="modal-close" id="modal-close" type="button" aria-label="关闭祝福卡">✕</button>
+        <div class="card-ornament">✦ ❄ ✦</div>
+        <p class="card-tag" id="card-tag">来自树下的圣诞礼物</p>
+        <h2 class="card-heading" id="card-heading">圣诞快乐，愿你被温暖包围</h2>
+        <p class="card-body" id="card-body">
+          窗外大雪纷飞，屋内炉火正旺。愿这一年所有的奔波都在今夜化作温柔的星光，愿你所盼皆如期，所行皆坦途。
+        </p>
+
+        <div class="card-editor" id="card-editor" hidden>
+          <label class="field">
+            <span>收件人称呼</span>
+            <input type="text" id="input-recipient" maxlength="24" placeholder="例如：致最珍贵的你" />
+          </label>
+          <label class="field">
+            <span>主标题祝福</span>
+            <input type="text" id="input-title" maxlength="36" placeholder="例如：愿炉火常暖，雪落无忧，圣诞快乐" />
+          </label>
+          <label class="field">
+            <span>暖心正文</span>
+            <textarea id="input-body" rows="3" maxlength="160" placeholder="写下你想送出的圣诞祝福..."></textarea>
+          </label>
+        </div>
+
+        <div class="card-actions">
+          <button class="card-btn secondary" id="btn-toggle-edit" type="button">自定义祝福</button>
+          <button class="card-btn secondary" id="btn-next-blessing" type="button">换一条祝福</button>
+          <button class="card-btn primary" id="btn-apply-card" type="button">应用到画面</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="scene.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
