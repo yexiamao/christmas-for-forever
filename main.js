@@ -47,6 +47,9 @@
   const snowLabel = document.getElementById('snow-label');
   const btnCard = document.getElementById('btn-card');
   const btnSnapshot = document.getElementById('btn-snapshot');
+  const controlDock = document.querySelector('.control-dock');
+  const btnHideDock = document.getElementById('btn-hide-dock');
+  const btnShowDock = document.getElementById('btn-show-dock');
 
   const modal = document.getElementById('blessing-modal');
   const modalClose = document.getElementById('modal-close');
@@ -161,6 +164,16 @@
     link.href = url;
     link.click();
     showToast('📷 已保存高清圣诞明信片 PNG');
+  });
+
+  btnHideDock.addEventListener('click', () => {
+    controlDock.classList.add('collapsed');
+    btnShowDock.hidden = false;
+  });
+
+  btnShowDock.addEventListener('click', () => {
+    controlDock.classList.remove('collapsed');
+    btnShowDock.hidden = true;
   });
 
   // Modal Handlers

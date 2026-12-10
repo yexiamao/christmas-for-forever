@@ -51,7 +51,17 @@
         <span class="btn-icon">📷</span>
         <span class="btn-label">保存明信片</span>
       </button>
+
+      <button class="dock-btn dock-btn-hide" id="btn-hide-dock" type="button" title="收起底部选项栏">
+        <span class="btn-icon">⌄</span>
+        <span class="btn-label">收起</span>
+      </button>
     </nav>
+
+    <!-- Floating button shown when dock is collapsed -->
+    <button class="dock-restore-btn" id="btn-show-dock" type="button" hidden title="展开选项栏">
+      <span>✨ 选项</span>
+    </button>
 
     <!-- Interactive Blessing Card Modal -->
     <section class="modal-backdrop" id="blessing-modal" hidden aria-modal="true" role="dialog" aria-labelledby="card-heading">

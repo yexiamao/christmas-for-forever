@@ -132,6 +132,44 @@ body {
     inset 0 1px 0 rgba(255, 232, 198, 0.14);
   z-index: 20;
   max-width: 94vw;
+  transition: opacity 0.25s ease, transform 0.28s ease;
+}
+
+.control-dock.collapsed {
+  opacity: 0;
+  transform: translateX(-50%) translateY(24px);
+  pointer-events: none;
+}
+
+.dock-btn-hide {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted-cream);
+}
+
+.dock-restore-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(26, 15, 11, 0.52);
+  color: var(--warm-gold);
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 12px;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  z-index: 20;
+  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.dock-restore-btn:hover {
+  background: var(--glass-hover);
+  transform: translateY(-1px);
+}
+
+.dock-restore-btn[hidden] {
+  display: none;
 }
 
 .dock-btn {
